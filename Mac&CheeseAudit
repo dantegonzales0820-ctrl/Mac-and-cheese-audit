@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mac & Cheese Audit</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+      max-width: 600px;
+      margin: auto;
+    }
+    h1, h2 {
+      text-align: center;
+    }
+    input, button {
+      padding: 8px;
+      margin: 5px 0;
+      font-size: 16px;
+    }
+    .category {
+      margin-top: 20px;
+    }
+    .results {
+      font-weight: bold;
+      color: darkblue;
+    }
+    table {
+      width: 100%;
+      margin-top: 10px;
+      border-collapse: collapse;
+    }
+    th, td {
+      border: 1px solid #ddd;
+      padding: 8px;
+      text-align: center;
+    }
+    th {
+      background-color: #f2f2f2;
+    }
+  </style>
+</head>
+<body>
+
+<h1>Mac & Cheese Portion Audit</h1>
+
+<label for="auditDate">Date:</label>
+<input type="date" id="auditDate"><br>
+
+<label for="portionInput">Enter portion size (oz):</label>
+<input type="number" id="portionInput" step="0.1" placeholder="e.g., 5.0">
+<button onclick="addPortion()">Add Portion</button>
+
+<div class="category">
+  <h2>Audit Results</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Size</th>
+        <th>Under Target</th>
+        <th>Target</th>
+        <th>Over Target</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Small (≈5.1oz ±0.5)</td>
+        <td id="smallUnder" class="results">0</td>
+        <td id="smallTarget" class="results">0</td>
+        <td id="smallOver" class="results">0</td>
+      </tr>
+      <tr>
+        <td>Medium (≈8.3oz ±0.5)</td>
+        <td id="mediumUnder" class="results">0</td>
+        <td id="mediumTarget" class="results">0</td>
+        <td id="mediumOver" class="results">0</td>
+      </tr>
+      <tr>
+        <td>Large (≈16oz ±0.5)</td>
+        <td id="largeUnder" class="results">0</td>
+        <td id="largeTarget" class="results">0</td>
+        <td id="largeOver" class="results">0</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<script>
+  // Initialize counts
+  const counts = {
+    small: { under: 0, target: 0, over: 0 },
+    medium: { under: 0, target: 0, over: 0 },
+    large: { under: 0, target: 0, over: 0 }
+  };
+
+  function addPortion() {
+    const input = parseFloat(document.getElementById("portionInput").value);
+
+    if (isNaN(input)) {
+      alert("Please enter a valid number.");
+      return;
+    }
+
+    // Small (5.1 ±0.5)
+    if (input < 4.6) {
+      counts.small.under++;
+      document.getElementById("smallUnder").textContent = counts.small.under;
+    } else if (input <= 5.6) {
+      counts.small.target++;
+      document.getElementById("smallTarget").textContent = counts.small.target;
+    } else {
+      counts.small.over++;
+      document.getElementById("smallOver").textContent = counts.small.over;
+    }
+
+    // Medium (8.3 ±0.5)
+    if (input < 7.8) {
+      counts.medium.under++;
+      document.getElementById("mediumUnder").textContent = counts.medium.under;
+    } else if (input <= 8.8) {
+      counts.medium.target++;
+      document.getElementById("mediumTarget").textContent = counts.medium.target;
+    } else {
+      counts.medium.over++;
+      document.getElementById("mediumOver").textContent = counts.medium.over;
+    }
+
+    // Large (16 ±0.5)
+    if (input < 15.5) {
+      counts.large.under++;
+      document.getElementById("largeUnder").textContent = counts.large.under;
+    } else if (input <= 16.5) {
+      counts.large.target++;
+      document.getElementById("largeTarget").textContent = counts.large.target;
+    } else {
+      counts.large.over++;
+      document.getElementById("largeOver").textContent = counts.large.over;
+    }
+
+    // Clear input
+    document.getElementById("portionInput").value = "";
+  }
+</script>
+
+</body>
+</html>
